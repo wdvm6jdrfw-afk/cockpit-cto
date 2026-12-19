@@ -2,12 +2,12 @@ name: Mise à jour des données du cockpit
 on:
   schedule:
     - cron: "30 6 * * 1-5"
-    - cron: "0 17 * * 1-5"
-    - cron: "0 9 * * 6"
+    - cron: "0 13 * * 1-5"
   push:
     branches: [main]
     paths:
       - fetch_data.py
+      - fetch_catalog.py
       - .github/workflows/update-data.yml
   workflow_dispatch:
 permissions:
@@ -15,16 +15,19 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install yfinance
+      - run: pip install yfinance requests
       - run: python fetch_data.py
-      - name: Publier data.json
+      - run: python fetch_catalog.py
+        continue-on-error: true
+      - name: Publier les données
         run: |
           git config user.name "cockpit-bot"
           git config user.email "cockpit-bot@users.noreply.github.com"
-          git add data.json
+          for f in data.json catalog_data.json consensus.html; do [ -f "$f" ] && git add "$f" || true; done
           git diff --cached --quiet || (git commit -m "Mise à jour des données" && git pull --rebase && git push)
