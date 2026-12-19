@@ -1,1 +1,1 @@
-<contenu de update_panel.py>
+__PY__
