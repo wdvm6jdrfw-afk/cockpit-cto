@@ -5,6 +5,9 @@ import yfinance as yf
 
 SYMBOLS = ["TE.PA","AI.PA","TTE.PA","DEFS.PA","DG.PA","CSSPX.MI","BN.PA","FDJU.PA","KO","SIE.DE",
            "DSY.PA","SJPE.AS","ISFA.AS","AINF.PA","CAP.PA","QTOP.PA","ACA.PA","NVDA"]
+ETFS = {"DEFS.PA", "CSSPX.MI", "SJPE.AS", "ISFA.AS", "AINF.PA", "QTOP.PA"}
+BENCH = {"CSSPX.MI": "^GSPC", "SJPE.AS": "^N225", "ISFA.AS": "^FTSE", "QTOP.PA": "^NDX",
+         "AINF.PA": "NVDA", "DEFS.PA": "RHM.DE"}
 FUND = {
  "annualTotalRevenue": ("income_stmt", "Total Revenue"),
  "annualOperatingIncome": ("income_stmt", "Operating Income"),
@@ -38,6 +41,38 @@ def news_items(t):
                         "date": str(c.get("pubDate") or c.get("providerPublishTime") or "")[:10]})
     except Exception as e:
         print("news", e)
+    return out
+
+def etf_info(t):
+    out = {}
+    try:
+        info = t.info or {}
+        for k in ("netExpenseRatio", "annualReportExpenseRatio", "totalAssets", "yield", "ytdReturn",
+                  "category", "fundFamily", "longName", "navPrice"):
+            v = info.get(k)
+            if v is not None:
+                out[k] = v if isinstance(v, str) else num(v)
+    except Exception as e:
+        print("info", e)
+    try:
+        fd = t.funds_data
+        try:
+            out["description"] = (fd.description or "")[:600]
+        except Exception:
+            pass
+        try:
+            th = fd.top_holdings
+            out["holdings"] = [{"n": str(r.get("Name", i)), "w": num(r.get("Holding Percent"))}
+                               for i, r in th.head(10).iterrows()]
+        except Exception as e:
+            print("holdings", e)
+        try:
+            sw = fd.sector_weightings
+            out["sectors"] = {k: num(v) for k, v in (sw or {}).items() if num(v)}
+        except Exception as e:
+            print("sectors", e)
+    except Exception as e:
+        print("funds_data", e)
     return out
 
 def collect(sym):
@@ -77,6 +112,12 @@ def collect(sym):
         print(sym, "fondamentaux", e)
     d["fundamentals"] = f
     d["news"] = news_items(t)
+    if sym in ETFS:
+        d["etf"] = True
+        d["fund"] = etf_info(t)
+        if not d["news"] and sym in BENCH:
+            d["news"] = news_items(yf.Ticker(BENCH[sym]))
+            d["newsSource"] = BENCH[sym]
     return d
 
 out = {"updated": dt.datetime.now(dt.timezone.utc).isoformat(), "symbols": {}}
