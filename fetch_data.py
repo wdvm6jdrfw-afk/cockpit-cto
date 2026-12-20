@@ -4,8 +4,11 @@ import json, math, datetime as dt
 import yfinance as yf
 
 SYMBOLS = ["TE.PA","AI.PA","TTE.PA","DEFS.PA","DG.PA","CSSPX.MI","BN.PA","FDJU.PA","KO","SIE.DE",
-           "DSY.PA","SJPE.AS","ISFA.AS","AINF.PA","CAP.PA","QTOP.PA","ACA.PA","NVDA"]
-ETFS = {"DEFS.PA", "CSSPX.MI", "SJPE.AS", "ISFA.AS", "AINF.PA", "QTOP.PA"}
+           "DSY.PA","SJPE.AS","ISFA.AS","AINF.PA","CAP.PA","QTOP.PA","ACA.PA","NVDA",
+           "PG","LAT.PA","INDW.PA"]
+# Symboles de repli quand Yahoo ne renvoie rien pour le symbole principal (la clé publiée reste le symbole principal)
+ALT = {"AINF.PA": ["AINF-EUR.PA", "AINF.MI"], "QTOP.PA": ["QTOP-EUR.PA", "QTOP.MI"]}
+ETFS = {"DEFS.PA", "CSSPX.MI", "SJPE.AS", "ISFA.AS", "AINF.PA", "QTOP.PA", "INDW.PA"}
 BENCH = {"CSSPX.MI": "^GSPC", "SJPE.AS": "^N225", "ISFA.AS": "^FTSE", "QTOP.PA": "^NDX",
          "AINF.PA": "NVDA", "DEFS.PA": "RHM.DE"}
 FUND = {
@@ -75,7 +78,8 @@ def etf_info(t):
         print("funds_data", e)
     return out
 
-def collect(sym):
+def collect(sym, base=None):
+    base = base or sym
     t = yf.Ticker(sym)
     d = {}
     daily = t.history(period="10d", interval="1d", auto_adjust=False).dropna(subset=["Close"])
@@ -112,20 +116,25 @@ def collect(sym):
         print(sym, "fondamentaux", e)
     d["fundamentals"] = f
     d["news"] = news_items(t)
-    if sym in ETFS:
+    if base in ETFS:
         d["etf"] = True
         d["fund"] = etf_info(t)
-        if not d["news"] and sym in BENCH:
-            d["news"] = news_items(yf.Ticker(BENCH[sym]))
-            d["newsSource"] = BENCH[sym]
+        if not d["news"] and base in BENCH:
+            d["news"] = news_items(yf.Ticker(BENCH[base]))
+            d["newsSource"] = BENCH[base]
     return d
 
 out = {"updated": dt.datetime.now(dt.timezone.utc).isoformat(), "symbols": {}}
 for s in SYMBOLS:
-    try:
-        out["symbols"][s] = collect(s); print("OK", s)
-    except Exception as e:
-        print("ECHEC", s, e)
+    for cand in [s] + ALT.get(s, []):
+        try:
+            out["symbols"][s] = collect(cand, s)
+            if cand != s:
+                out["symbols"][s]["alias"] = cand
+            print("OK", s, "" if cand == s else "(via " + cand + ")")
+            break
+        except Exception as e:
+            print("ECHEC", cand, e)
 if not out["symbols"]:
     raise SystemExit("Aucune donnée collectée : data.json conservé")
 with open("data.json", "w", encoding="utf-8") as fh:
