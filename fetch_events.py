@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Échéances à venir (résultats, dividendes) : Yahoo Finance via yfinance + events_manual.json -> events.json.
-Exécuté chaque jour par .github/workflows/update-events.yml. Les échéances passées sont supprimées à chaque exécution."""
-import json, datetime as dt, os
+"""Échéances à venir (résultats, dividendes) : Yahoo Finance via yfinance + events_manual.json + panel.json -> events.json.
+Exécuté chaque jour par .github/workflows/update-events.yml. Les échéances passées sont supprimées à chaque exécution.
+Périmètres : CTO, watchlist (UNIVERSE), valeurs du Catalogue de fiches valeurs (panel.json), macro (events_manual.json)."""
+import json, datetime as dt, os, time
 
 UNIVERSE = {
  "TE.PA": ("Technip Energies", "NL0014559478", "Europe", "Industrie", "CTO"),
@@ -21,6 +22,38 @@ UNIVERSE = {
  "SU.PA": ("Schneider Electric", "", "Europe", "Industrie", "Watchlist"),
 }
 
+EU_COUNTRIES = {"France", "Allemagne", "Pays-Bas", "Espagne", "Italie", "Suisse", "Danemark", "Norvège",
+                "Irlande", "Royaume-Uni", "Zone euro"}
+SUFFIX_MARKET = {"PA": "Europe", "DE": "Europe", "AS": "Europe", "MC": "Europe", "MI": "Europe", "L": "Europe",
+                 "SW": "Europe", "CO": "Europe", "OL": "Europe", "HK": "Chine", "T": "Japon",
+                 "KS": "Corée du Sud", "AX": "Australie", "SR": "Arabie saoudite"}
+
+def market_of(ticker, country, region):
+    c = country or region or ""
+    if c in EU_COUNTRIES:
+        return "Europe"
+    if c and c != "International":
+        return c
+    suf = ticker.rsplit(".", 1)[1] if "." in ticker else ""
+    return SUFFIX_MARKET.get(suf, "États-Unis")
+
+def catalogue_universe(panel):
+    uni = {}
+    for g in panel.get("groups", []):
+        for it in g.get("items", []):
+            if len(it) < 3:
+                continue
+            name, tk, sec = it[0], it[1], it[2]
+            u = uni.setdefault(tk, {"name": name, "sector": sec, "country": "", "region": g.get("region", "")})
+            if g.get("col") == "pays" and len(it) > 3:
+                u["country"] = it[3]
+    out = {}
+    for tk, u in uni.items():
+        if tk in UNIVERSE:
+            continue
+        out[tk] = (u["name"], "", market_of(tk, u["country"], u["region"]), u["sector"], "Catalogue")
+    return out
+
 def to_date(x):
     if isinstance(x, dt.datetime):
         return x.date()
@@ -34,10 +67,10 @@ def to_date(x):
 def fmt(d):
     return d.strftime("%d/%m/%Y")
 
-def auto_events(today):
+def auto_events(today, universe):
     import yfinance as yf
     out = []
-    for sym, (name, isin, m, s, p) in UNIVERSE.items():
+    for sym, (name, isin, m, s, p) in universe.items():
         try:
             cal = yf.Ticker(sym).calendar or {}
         except Exception as e:
@@ -52,6 +85,7 @@ def auto_events(today):
             d = to_date(cal.get(key))
             if d and d >= today:
                 out.append({**base, "d": d.isoformat(), "t": "Dividende", "c": 1, "l": label + " (Yahoo Finance)"})
+        time.sleep(0.15)
     return out
 
 def merge(auto, manual, today):
@@ -71,8 +105,14 @@ if __name__ == "__main__":
     manual = []
     if os.path.exists("events_manual.json"):
         manual = json.load(open("events_manual.json", encoding="utf-8")).get("events", [])
+    universe = dict(UNIVERSE)
+    if os.path.exists("panel.json"):
+        try:
+            universe.update(catalogue_universe(json.load(open("panel.json", encoding="utf-8"))))
+        except Exception as e:
+            print("panel.json illisible, catalogue ignoré :", e)
     try:
-        auto = auto_events(today)
+        auto = auto_events(today, universe)
     except Exception as e:
         print("Yahoo indisponible, échéances manuelles seules :", e); auto = []
     events = merge(auto, manual, today)
@@ -81,4 +121,4 @@ if __name__ == "__main__":
     out = {"updated": dt.datetime.now(dt.timezone.utc).isoformat(), "events": events}
     with open("events.json", "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
-    print(len(events), "échéances")
+    print(len(events), "échéances,", len(universe), "valeurs suivies")

@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - fetch_events.py
+      - panel.json
       - events_manual.json
       - .github/workflows/update-events.yml
   workflow_dispatch:
@@ -14,7 +15,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
