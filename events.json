@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T07:04:45.480330+00:00",
+ "updated": "2026-12-21T06:13:11.592465+00:00",
  "events": [
   {
    "v": "Broadcom",
@@ -447,6 +447,18 @@
    "l": "Publication de résultats (date estimée, Yahoo Finance)"
   },
   {
+   "v": "Micron Technology",
+   "i": "",
+   "sym": "MU",
+   "m": "États-Unis",
+   "s": "Technologie",
+   "p": "Catalogue",
+   "d": "2027-01-13",
+   "t": "Dividende",
+   "c": 1,
+   "l": "Paiement du dividende (Yahoo Finance)"
+  },
+  {
    "v": "Citigroup",
    "i": "",
    "sym": "C",
@@ -703,6 +715,18 @@
    "sym": "GE",
    "m": "États-Unis",
    "s": "Industrie",
+   "p": "Catalogue",
+   "d": "2027-01-25",
+   "t": "Dividende",
+   "c": 1,
+   "l": "Paiement du dividende (Yahoo Finance)"
+  },
+  {
+   "v": "Oracle",
+   "i": "",
+   "sym": "ORCL",
+   "m": "États-Unis",
+   "s": "Technologie",
    "p": "Catalogue",
    "d": "2027-01-25",
    "t": "Dividende",
@@ -1714,6 +1738,18 @@
    "l": "Publication de résultats (date estimée, Yahoo Finance)"
   },
   {
+   "v": "GE Vernova",
+   "i": "",
+   "sym": "GEV",
+   "m": "États-Unis",
+   "s": "Industrie",
+   "p": "Watchlist",
+   "d": "2027-02-09",
+   "t": "Dividende",
+   "c": 1,
+   "l": "Paiement du dividende (Yahoo Finance)"
+  },
+  {
    "v": "Gilead Sciences",
    "i": "",
    "sym": "GILD",
@@ -2112,6 +2148,18 @@
    "s": "Industrie",
    "p": "CTO",
    "sym": "AI.PA"
+  },
+  {
+   "v": "Caterpillar",
+   "i": "",
+   "sym": "CAT",
+   "m": "États-Unis",
+   "s": "Industrie",
+   "p": "Catalogue",
+   "d": "2027-02-19",
+   "t": "Dividende",
+   "c": 1,
+   "l": "Paiement du dividende (Yahoo Finance)"
   },
   {
    "v": "Eni",
