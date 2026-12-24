@@ -1,54 +1,6 @@
 {
- "updated": "2026-12-23T05:59:58.674488+00:00",
+ "updated": "2026-12-24T06:00:59.172826+00:00",
  "events": [
-  {
-   "v": "Danaher",
-   "i": "",
-   "sym": "DHR",
-   "m": "États-Unis",
-   "s": "Santé",
-   "p": "Catalogue",
-   "d": "2026-12-23",
-   "t": "Dividende",
-   "c": 1,
-   "l": "Détachement du dividende (Yahoo Finance)"
-  },
-  {
-   "v": "Medtronic",
-   "i": "",
-   "sym": "MDT",
-   "m": "Europe",
-   "s": "Santé",
-   "p": "Catalogue",
-   "d": "2026-12-23",
-   "t": "Dividende",
-   "c": 1,
-   "l": "Détachement du dividende (Yahoo Finance)"
-  },
-  {
-   "d": "2026-12-23",
-   "v": "NVIDIA",
-   "i": "US67066G1040",
-   "t": "Dividende",
-   "l": "Paiement du dividende, 0,25 USD par action",
-   "c": 1,
-   "m": "États-Unis",
-   "s": "Technologie",
-   "p": "CTO",
-   "sym": "NVDA"
-  },
-  {
-   "v": "Petrobras",
-   "i": "",
-   "sym": "PBR",
-   "m": "Brésil",
-   "s": "Énergie",
-   "p": "Catalogue",
-   "d": "2026-12-23",
-   "t": "Dividende",
-   "c": 1,
-   "l": "Détachement du dividende (Yahoo Finance)"
-  },
   {
    "v": "Bank of America",
    "i": "",
