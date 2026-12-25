@@ -1,48 +1,24 @@
 {
- "updated": "2026-12-24T06:00:59.172826+00:00",
+ "updated": "2026-12-25T06:04:25.648747+00:00",
  "events": [
-  {
-   "v": "Bank of America",
-   "i": "",
-   "sym": "BAC",
-   "m": "États-Unis",
-   "s": "Finance",
-   "p": "Catalogue",
-   "d": "2026-12-24",
-   "t": "Dividende",
-   "c": 1,
-   "l": "Paiement du dividende (Yahoo Finance)"
-  },
-  {
-   "v": "British American Tobacco",
-   "i": "",
-   "sym": "BATS.L",
-   "m": "Europe",
-   "s": "Consommation de base",
-   "p": "Catalogue",
-   "d": "2026-12-24",
-   "t": "Dividende",
-   "c": 1,
-   "l": "Détachement du dividende (Yahoo Finance)"
-  },
-  {
-   "v": "Suncor Energy",
-   "i": "",
-   "sym": "SU",
-   "m": "Canada",
-   "s": "Énergie",
-   "p": "Catalogue",
-   "d": "2026-12-24",
-   "t": "Dividende",
-   "c": 1,
-   "l": "Paiement du dividende (Yahoo Finance)"
-  },
   {
    "v": "GE Aerospace",
    "i": "",
    "sym": "GE",
    "m": "États-Unis",
    "s": "Industrie",
+   "p": "Catalogue",
+   "d": "2026-12-28",
+   "t": "Dividende",
+   "c": 1,
+   "l": "Détachement du dividende (Yahoo Finance)"
+  },
+  {
+   "v": "Micron Technology",
+   "i": "",
+   "sym": "MU",
+   "m": "États-Unis",
+   "s": "Technologie",
    "p": "Catalogue",
    "d": "2026-12-28",
    "t": "Dividende",
