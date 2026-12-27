@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T05:53:45.577474+00:00",
+ "updated": "2026-12-27T05:55:53.139862+00:00",
  "events": [
   {
    "v": "GE Aerospace",
@@ -2419,6 +2419,18 @@
    "c": 0,
    "w": "vers le 16/03/2027",
    "l": "Publication de résultats (date estimée, Yahoo Finance)"
+  },
+  {
+   "v": "Applied Materials",
+   "i": "",
+   "sym": "AMAT",
+   "m": "États-Unis",
+   "s": "Technologie",
+   "p": "Catalogue",
+   "d": "2027-03-18",
+   "t": "Dividende",
+   "c": 1,
+   "l": "Paiement du dividende (Yahoo Finance)"
   },
   {
    "v": "Eni",
