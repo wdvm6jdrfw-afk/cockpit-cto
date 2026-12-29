@@ -1,42 +1,6 @@
 {
- "updated": "2026-12-28T06:13:43.496674+00:00",
+ "updated": "2026-12-29T06:38:44.031549+00:00",
  "events": [
-  {
-   "v": "GE Aerospace",
-   "i": "",
-   "sym": "GE",
-   "m": "États-Unis",
-   "s": "Industrie",
-   "p": "Catalogue",
-   "d": "2026-12-28",
-   "t": "Dividende",
-   "c": 1,
-   "l": "Détachement du dividende (Yahoo Finance)"
-  },
-  {
-   "v": "Micron Technology",
-   "i": "",
-   "sym": "MU",
-   "m": "États-Unis",
-   "s": "Technologie",
-   "p": "Catalogue",
-   "d": "2026-12-28",
-   "t": "Dividende",
-   "c": 1,
-   "l": "Détachement du dividende (Yahoo Finance)"
-  },
-  {
-   "v": "Williams Companies",
-   "i": "",
-   "sym": "WMB",
-   "m": "États-Unis",
-   "s": "Énergie",
-   "p": "Catalogue",
-   "d": "2026-12-28",
-   "t": "Dividende",
-   "c": 1,
-   "l": "Paiement du dividende (Yahoo Finance)"
-  },
   {
    "v": "Gilead Sciences",
    "i": "",
