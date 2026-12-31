@@ -1,54 +1,6 @@
 {
- "updated": "2026-12-30T06:04:16.902756+00:00",
+ "updated": "2026-12-31T06:05:42.107245+00:00",
  "events": [
-  {
-   "v": "Gilead Sciences",
-   "i": "",
-   "sym": "GILD",
-   "m": "États-Unis",
-   "s": "Santé",
-   "p": "Catalogue",
-   "d": "2026-12-30",
-   "t": "Dividende",
-   "c": 1,
-   "l": "Paiement du dividende (Yahoo Finance)"
-  },
-  {
-   "v": "Goldman Sachs",
-   "i": "",
-   "sym": "GS",
-   "m": "États-Unis",
-   "s": "Finance",
-   "p": "Catalogue",
-   "d": "2026-12-30",
-   "t": "Dividende",
-   "c": 1,
-   "l": "Paiement du dividende (Yahoo Finance)"
-  },
-  {
-   "d": "2026-12-30",
-   "v": "Macro (Fed)",
-   "i": "",
-   "t": "Macro",
-   "l": "Minutes du FOMC, 20:00 CET",
-   "c": 1,
-   "m": "Macro",
-   "s": "Macro",
-   "p": "Macro",
-   "sym": "MACRO"
-  },
-  {
-   "v": "Union Pacific",
-   "i": "",
-   "sym": "UNP",
-   "m": "États-Unis",
-   "s": "Industrie",
-   "p": "Catalogue",
-   "d": "2026-12-30",
-   "t": "Dividende",
-   "c": 1,
-   "l": "Paiement du dividende (Yahoo Finance)"
-  },
   {
    "v": "Bristol-Myers Squibb",
    "i": "",
